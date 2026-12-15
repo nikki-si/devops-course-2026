@@ -7,7 +7,8 @@
 ## Практическая работа № 2
 
 - Описание проекта находится в ветке [feature/hobby-project](https://github.com/nikki-si/devops-course-2026/blob/feature/hobby-project/hobby.md). [Граф веток](02-branches.txt).
-- Для парной проверки откройте [сравнение веток](https://github.com/nikki-si/devops-course-2026/compare/main...feature/hobby-project?expand=1&title=feat%3A%20add%20hobby%20project%20description), создайте PR и пригласите ревьюера. После комментария обновите ветку и выполните **Squash and merge**.
+- Для парной проверки откройте [Pull Request № 2](https://github.com/nikki-si/devops-course-2026/pull/2) и пригласите ревьюера. После комментария обновите ветку и выполните **Squash and merge**.
+- В Source Control открыт diff hobby.md, изменения подготовлены и сохранены через интерфейс VS Code. [Коммит с первым этапом проекта](https://github.com/nikki-si/devops-course-2026/commit/0c440dbc9a60d7955e865def037b05039cdc9947).
 - [Заметки о Git в VS Code](../../ide_notes.md) и [ответы о SVN](../../svn_comparison.md).
 
 ## Практическая работа № 3
