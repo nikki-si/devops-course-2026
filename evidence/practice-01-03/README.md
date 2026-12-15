@@ -11,6 +11,8 @@
 - В Source Control открыт diff hobby.md, изменения подготовлены и сохранены через интерфейс VS Code. [Коммит с первым этапом проекта](https://github.com/nikki-si/devops-course-2026/commit/0c440dbc9a60d7955e865def037b05039cdc9947).
 - [Заметки о Git в VS Code](../../ide_notes.md) и [ответы о SVN](../../svn_comparison.md).
 
+Снимки фактического вывода команд для практик № 2–3 находятся в [папке screenshots](screenshots).
+
 ## Практическая работа № 3
 
 1. [Конфликт в README](03-readme-conflict.txt) и [результат слияния](04-readme-resolved.txt).
