@@ -6,11 +6,12 @@ remote=${DEPLOY_REMOTE:-devops}
 remote_dir=${DEPLOY_REMOTE_DIR:-/var/www/devops-site}
 site_url=${DEPLOY_SITE_URL:-https://devops.local/}
 ca_cert=${DEPLOY_CA_CERT:-"$HOME/devops.crt"}
-dry_run=()
+dry_run=false
+rsync_options=(-avz --delete --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r)
 
 case "$#:${1-}" in
     0:) ;;
-    1:--dry-run) dry_run+=(--dry-run --itemize-changes) ;;
+    1:--dry-run) dry_run=true; rsync_options+=(--dry-run --itemize-changes) ;;
     *) printf 'Использование: %s [--dry-run]\n' "$0" >&2; exit 1 ;;
 esac
 if [[ ! -f "$root/site/index.html" ]]; then
@@ -23,8 +24,8 @@ if [[ -n "$(git -C "$root" status --porcelain)" ]]; then
 fi
 
 export RSYNC_RSH="${RSYNC_RSH:-ssh} -o BatchMode=yes -o ConnectTimeout=8"
-rsync -avz --delete --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r "${dry_run[@]}" -- "$root/site/" "$remote:$remote_dir/" || exit 1
-if (( ${#dry_run[@]} )); then
+rsync "${rsync_options[@]}" -- "$root/site/" "$remote:$remote_dir/" || exit 1
+if [[ "$dry_run" == true ]]; then
     exit 0
 fi
 
