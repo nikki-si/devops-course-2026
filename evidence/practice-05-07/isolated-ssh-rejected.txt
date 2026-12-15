@@ -1,0 +1,5 @@
+$ ssh -o PubkeyAuthentication=no devops true
+devops@127.0.0.1: Permission denied (publickey).
+
+$ ssh -l root devops true
+root@127.0.0.1: Permission denied (publickey).

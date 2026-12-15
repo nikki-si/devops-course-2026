@@ -1,0 +1,26 @@
+$ chmod o-r /var/www/devops-site/index.html
+HTTP/1.1 403 Forbidden
+Server: nginx/1.24.0 (Ubuntu)
+Date: Tue, 15 Dec 2026 20:25:30 GMT
+Content-Type: text/html
+Content-Length: 162
+Connection: keep-alive
+
+
+$ scripts/deploy.sh
+Transfer starting: 3 files
+
+sent 156 bytes  received 26 bytes  86666 bytes/sec
+total size is 723  speedup is 3.97
+Доставлен коммит 2c9f96f
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Tue, 15 Dec 2026 20:25:30 GMT
+Content-Type: text/html
+Content-Length: 443
+Last-Modified: Tue, 15 Dec 2026 20:24:19 GMT
+Connection: keep-alive
+ETag: "6b21a1f3-1bb"
+Accept-Ranges: bytes
+
+2026/12/15 20:25:30 [error] 265#265: *5 open() "/var/www/devops-site/index.html" failed (13: Permission denied), client: 172.17.0.1, server: devops.local, request: "HEAD / HTTP/1.1", host: "devops.local:18143"
