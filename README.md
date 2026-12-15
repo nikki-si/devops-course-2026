@@ -21,3 +21,9 @@
 - [Feature A](feature_a.md)
 
 Проверка синхронизации выполнена одним git push origin main.
+
+## Практические работы
+
+- [Практики № 1–3 и подтверждения выполнения](evidence/practice-01-03)
+- [Практика № 4. Контрольная № 1](../../tree/kr1/result) — валидатор и тесты
+- [Зеркало репозитория](https://github.com/nikki-si/devops-course-2026-mirror)

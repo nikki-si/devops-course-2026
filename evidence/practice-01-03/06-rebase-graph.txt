@@ -1,0 +1,9 @@
+* fc1d393 docs: add details for feature A
+* 08e9b71 feat: add feature A description
+* cae4782 docs: add section for practice examples
+*   a115a41 merge: resolve conflict in README.md
+|\  
+| * 1fa1df7 docs: update README with student info (variant 2)
+* | 24d2f59 docs: update README with student info (variant 1)
+|/  
+* 70b0620 docs: compare Git and SVN

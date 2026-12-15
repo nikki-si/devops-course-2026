@@ -1,0 +1,4 @@
+Commit message must match <type>: <description>.
+[demo/conventional-commits 555df34] chore: add Conventional Commits hook
+ 1 file changed, 5 insertions(+)
+ create mode 100755 scripts/githooks/commit-msg

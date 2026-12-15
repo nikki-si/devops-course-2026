@@ -1,0 +1,6 @@
+git version 2.33.0
+user.name nikki-si
+user.email 229891379+nikki-si@users.noreply.github.com
+1760355 docs: define semester goals
+b158f0b Add about_me.md with student info
+6f532ef chore: initial commit

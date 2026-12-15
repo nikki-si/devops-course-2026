@@ -1,0 +1,9 @@
+* feature/hobby-project
+  main
+  remotes/mirror/main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main
+* f25723b feat: add hobby project description
+* 1760355 docs: define semester goals
+* b158f0b Add about_me.md with student info
+* 6f532ef chore: initial commit
