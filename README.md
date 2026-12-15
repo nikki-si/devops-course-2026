@@ -15,3 +15,7 @@
 - Git и GitHub
 - Python
 - Docker
+
+## Учебные примеры
+
+- [Feature A](feature_a.md)
