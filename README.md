@@ -19,3 +19,5 @@
 ## Учебные примеры
 
 - [Feature A](feature_a.md)
+
+Проверка синхронизации выполнена одним git push origin main.
