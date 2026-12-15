@@ -48,5 +48,13 @@ check 'Сертификат действует не менее заданног�
 check 'Нет файлов с разрешением на запись всем' '' "$(find /var/www/devops-site -perm -o+w -print)"
 check 'Права закрытого ключа' 600 "$(sudo -n stat -c '%a' /etc/ssl/private/devops.key)"
 
+printf '[5] Контейнеризация\n'
+check 'Docker Engine запущен' active "$(systemctl is-active docker)"
+check 'База данных готова' healthy "$(docker inspect -f '{{.State.Health.Status}}' app-db-1 2>/dev/null)"
+ports=$(ss -H -tln | awk '$4 ~ /:(5000|5432)$/ && $4 !~ /^(127\.0\.0\.1|\[::1\]):/ {print $4}')
+check 'Порты приложения и СУБД недоступны на внешних адресах' '' "$ports"
+check 'Привязка приложения к loopback' 127.0.0.1:5000 "$(docker port app-app-1 5000/tcp 2>/dev/null)"
+check 'Права окружения приложения' 600 "$(stat -c '%a' "$HOME/app/.env" 2>/dev/null)"
+
 printf 'Пройдено: %d, не пройдено: %d\n' "$pass" "$fail"
 (( fail == 0 ))

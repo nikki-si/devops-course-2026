@@ -31,3 +31,7 @@ UFW запрещает входящий и разрешает исходящий
 ## 8. Веб-сервер
 
 Nginx устанавливается из пакета Ubuntu. Ресурс devops-site подключён через sites-enabled. Каталог /var/www/devops-site принадлежит devops, права каталогов 755 и файлов 644. Статический ресурс доставляется из site/ командой scripts/deploy.sh, в том числе в режиме --dry-run. HTTP перенаправляется на HTTPS. Сертификат /etc/ssl/certs/devops.crt с SAN DNS:devops.local выпущен на 365 дней через openssl req -x509. Ключ /etc/ssl/private/devops.key принадлежит root и имеет права 600.
+
+## 9. Контейнеризация
+
+Docker Engine с Compose запускает проект ~/app. В группе docker находится devops. Файл ~/app/.env создаётся на сервере и имеет права 600. Приложение доступно на 127.0.0.1:5000 и через HTTPS на /app/. PostgreSQL доступен приложению по DNS-имени db в сети backend, порт 5432 не публикуется. Каталог данных PostgreSQL находится в томе db_data. Nginx передаёт заголовки Host, X-Real-IP, X-Forwarded-For и X-Forwarded-Proto.
