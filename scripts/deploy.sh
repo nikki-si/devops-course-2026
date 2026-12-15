@@ -23,7 +23,7 @@ if [[ -n "$(git -C "$root" status --porcelain)" ]]; then
 fi
 
 export RSYNC_RSH="${RSYNC_RSH:-ssh} -o BatchMode=yes -o ConnectTimeout=8"
-rsync -avz --delete --chmod=D755,F644 "${dry_run[@]}" -- "$root/site/" "$remote:$remote_dir/" || exit 1
+rsync -avz --delete --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r "${dry_run[@]}" -- "$root/site/" "$remote:$remote_dir/" || exit 1
 if (( ${#dry_run[@]} )); then
     exit 0
 fi
