@@ -35,3 +35,18 @@ Nginx устанавливается из пакета Ubuntu. Ресурс devo
 ## 9. Контейнеризация
 
 Docker Engine с Compose запускает проект ~/app. В группе docker находится devops. Файл ~/app/.env создаётся на сервере и имеет права 600. Приложение доступно на 127.0.0.1:5000 и через HTTPS на /app/. PostgreSQL доступен приложению по DNS-имени db в сети backend, порт 5432 не публикуется. Каталог данных PostgreSQL находится в томе db_data. Nginx передаёт заголовки Host, X-Real-IP, X-Forwarded-For и X-Forwarded-Proto.
+
+## 10. Ansible и автоматический деплой
+
+Управляющий узел `kr3-control` (192.168.56.20) и `devops-vm` (192.168.56.2) работают в VirtualBox. Они связаны через Host-only. NAT обеспечивает исходящий доступ к GitHub и GHCR.
+
+В `ansible/` хранятся inventory, переменные и роли `base`, `ssh`, `nginx`, `app`. На чистой VM bootstrap использует `student` по SSH на порту 22. При текущей конфигурации `devops` входит по ключу на порт 2222. Открытый ключ читается из `~/.ssh/devops_vm.pub` на управляющем узле. Отпечаток ключа хоста проверяется через `known_hosts`.
+
+```bash
+cd ansible
+ansible-galaxy collection install -r requirements.yml
+ansible-playbook site.yml
+ansible-playbook verify.yml
+```
+
+Базовый тег зафиксирован полным SHA в `group_vars/all.yml`. Конвейер приложения передаёт SHA запуска через `-e app_tag=…`. Контейнер слушает 127.0.0.1:5000, Nginx проверяется по `http://192.168.56.2/health`. Прежний Flask с PostgreSQL доступен на `https://devops.local/app/`, его внутренний порт на этом стенде перенесён на 5002. Закрытые ключи, пароли и токены хранятся вне репозиториев.
