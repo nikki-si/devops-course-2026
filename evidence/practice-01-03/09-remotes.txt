@@ -1,0 +1,5 @@
+mirror	git@github.com:nikki-si/devops-course-2026-mirror.git (fetch)
+mirror	git@github.com:nikki-si/devops-course-2026-mirror.git (push)
+origin	git@github.com:nikki-si/devops-course-2026.git (fetch)
+origin	git@github.com:nikki-si/devops-course-2026.git (push)
+origin	git@github.com:nikki-si/devops-course-2026-mirror.git (push)

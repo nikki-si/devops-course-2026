@@ -1,0 +1,8 @@
+Проверка с временно неверным портом upstream 5999
+HTTP 502
+2026/12/15 20:30:21 [error] 99#99: *21 connect() failed (111: Connection refused) while connecting to upstream, client: 172.19.0.1, server: devops.local, request: "GET /app/ HTTP/1.1", upstream: "http://172.19.0.3:5999/", host: "devops.local"
+2026/12/15 20:30:21 [notice] 113#113: signal process started
+
+Проверка после восстановления upstream 5000
+curl: (22) The requested URL returned error: 502
+Hello from Docker! Visits: 6

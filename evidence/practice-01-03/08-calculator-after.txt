@@ -1,0 +1,11 @@
+74a4a8c docs: add calculator README
+f10050a feat: implement subtract function
+385179b feat: implement add function
+# Calculator app
+def add(a, b):
+    return a + b
+# TODO: add more functions
+
+
+def subtract(a, b):
+    return a - b  # fixed

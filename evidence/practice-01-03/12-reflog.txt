@@ -1,0 +1,10 @@
+4abeae8 HEAD@{0}: checkout: moving from temp/lost-branch to main
+38c6f7c HEAD@{1}: commit: feat: add very important data
+4abeae8 HEAD@{2}: checkout: moving from main to temp/lost-branch
+4abeae8 HEAD@{3}: cherry-pick: fix: critical bug in calculator
+d6f6d06 HEAD@{4}: checkout: moving from hotfix/urgent-fix to main
+a5f97be HEAD@{5}: commit: feat: add multiply and divide (experimental)
+1d39e88 HEAD@{6}: commit: fix: critical bug in calculator
+
+$ cat important_data.md
+# This is important data

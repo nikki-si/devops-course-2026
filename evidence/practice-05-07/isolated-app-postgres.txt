@@ -1,0 +1,33 @@
+$ docker compose ps
+NAME                IMAGE                COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+coursecheck-app-1   devops-app:1.0       "gunicorn --bind 0.0…"   app       6 minutes ago   Up 6 minutes             5000/tcp
+coursecheck-db-1    postgres:16-alpine   "docker-entrypoint.s…"   db        6 minutes ago   Up 6 minutes (healthy)   5432/tcp
+
+$ docker compose exec -T app getent hosts db
+172.19.0.2      db
+
+$ curl https://devops.local/app/ (до пересоздания)
+Hello from Docker! Visits: 2
+ Container coursecheck-app-1 Stopping 
+ Container coursecheck-app-1 Stopped 
+ Container coursecheck-app-1 Removing 
+ Container coursecheck-app-1 Removed 
+ Container coursecheck-db-1 Stopping 
+ Container coursecheck-db-1 Stopped 
+ Container coursecheck-db-1 Removing 
+ Container coursecheck-db-1 Removed 
+ Network coursecheck_backend Removing 
+ Network coursecheck_backend Removed 
+DRIVER    VOLUME NAME
+local     coursecheck_db_data
+
+$ curl https://devops.local/app/ (после пересоздания)
+Hello from Docker! Visits: 3
+
+$ docker compose stop app
+ Container coursecheck-app-1 Stopping 
+ Container coursecheck-app-1 Stopped 
+curl: (28) Operation timed out after 8009 milliseconds with 0 bytes received
+
+$ curl https://devops.local/app/ (после запуска)
+Hello from Docker! Visits: 4

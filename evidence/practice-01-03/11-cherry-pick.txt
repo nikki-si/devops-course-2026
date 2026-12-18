@@ -1,0 +1,14 @@
+4abeae8 fix: critical bug in calculator
+d6f6d06 chore: test multi-remote push
+74a4a8c docs: add calculator README
+# Calculator app
+def add(a, b):
+    return a + b
+# TODO: add more functions
+
+
+def subtract(a, b):
+    return a - b  # fixed
+
+
+IMPORTANT_FIX = True

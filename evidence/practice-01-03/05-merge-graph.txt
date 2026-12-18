@@ -1,0 +1,11 @@
+*   031fd7a merge: integrate feature A
+|\  
+| * 05779dd docs: add details for feature A
+| * 07be5ba feat: add feature A description
+* | cae4782 docs: add section for practice examples
+|/  
+*   a115a41 merge: resolve conflict in README.md
+|\  
+| * 1fa1df7 docs: update README with student info (variant 2)
+* | 24d2f59 docs: update README with student info (variant 1)
+|/  

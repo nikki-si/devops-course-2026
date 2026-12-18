@@ -1,0 +1,6 @@
+da211f3 oops
+b4c8e00 add docs
+898fc1a fix typo in subtract
+d858320 add subtract
+8346cfa wip
+b745870 start calculator

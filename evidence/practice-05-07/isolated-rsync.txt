@@ -1,0 +1,55 @@
+$ scripts/deploy.sh --dry-run
+Transfer starting: 3 files
+.d..t.... ./
+<f+++++++ 404.html
+<f+++++++ index.html
+
+sent 168 bytes  received 38 bytes  33770 bytes/sec
+total size is 723  speedup is 3.51
+
+$ scripts/deploy.sh
+Transfer starting: 3 files
+./
+404.html
+index.html
+
+sent 764 bytes  received 70 bytes  203414 bytes/sec
+total size is 723  speedup is 0.87
+Доставлен коммит 2c9f96f
+
+$ curl -I http://devops.local/
+HTTP/1.1 301 Moved Permanently
+Server: nginx/1.24.0 (Ubuntu)
+Date: Tue, 15 Dec 2026 20:25:30 GMT
+Content-Type: text/html
+Content-Length: 178
+Connection: keep-alive
+Location: https://devops.local/
+
+
+$ curl --cacert devops.crt -I https://devops.local/
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Tue, 15 Dec 2026 20:25:30 GMT
+Content-Type: text/html
+Content-Length: 443
+Last-Modified: Tue, 15 Dec 2026 20:24:19 GMT
+Connection: keep-alive
+ETag: "6b21a1f3-1bb"
+Accept-Ranges: bytes
+
+HTTP/1.1 404 Not Found
+Server: nginx/1.24.0 (Ubuntu)
+Date: Tue, 15 Dec 2026 20:25:30 GMT
+Content-Type: text/html
+Content-Length: 280
+Connection: keep-alive
+ETag: "6b21a1f3-118"
+
+f: /var/www/devops-site/index.html
+drwxr-xr-x root   root   /
+drwxr-xr-x root   root   var
+drwxr-xr-x root   root   www
+drwxr-xr-x devops devops devops-site
+-rw-r--r-- devops devops index.html
+644 devops /var/www/devops-site/index.html

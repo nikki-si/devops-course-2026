@@ -1,0 +1,31 @@
+---
+- name: Verify the deployed service without changing the VM
+  hosts: vm
+  become: true
+  tasks:
+    - name: Read effective SSH settings
+      ansible.builtin.command: /usr/sbin/sshd -T
+      register: ssh_settings
+      changed_when: false
+    - name: Check that root and passwords are disabled
+      ansible.builtin.assert:
+        that:
+          - "'passwordauthentication no' in ssh_settings.stdout_lines"
+          - "'permitrootlogin no' in ssh_settings.stdout_lines"
+    - name: Read container state and bindings
+      community.docker.docker_container_info:
+        name: '{{ app_container_name }}'
+      register: application
+    - name: Assert that only loopback exposes the running container
+      ansible.builtin.assert:
+        that:
+          - application.exists
+          - application.container.State.Running
+          - application.container.HostConfig.PortBindings[app_internal_port | string + '/tcp'][0].HostIp == '127.0.0.1'
+    - name: Read health through Nginx
+      ansible.builtin.uri:
+        url: http://127.0.0.1/health
+      register: health
+    - name: Verify HTTP readiness
+      ansible.builtin.assert:
+        that: health.json.status == 'ok'
